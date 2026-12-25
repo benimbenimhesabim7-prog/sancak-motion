@@ -1,0 +1,10 @@
+{
+ "repo": "ufbx/ufbx",
+ "sha": "29903ab594e6c569e41ec1bf683aff23a5356116",
+ "files": {
+  "LICENSE": "0dd48ebadf52273c736256325c8f078c03c8bb4facee22a4122de0ad3f615391",
+  "README.md": "8dd2c07df381fe461f75c447e10da8e10aca76da857fd7bfa6d407e0c936276c",
+  "ufbx.c": "fec0fc4fc19b5448bda73107a55ad3a64f84a05db87137f00d1cb06e77216f97",
+  "ufbx.h": "8143498efaf5d79b78366e1c5017cf6a43302b0d3f80837d051530571ba9ce65"
+ }
+}

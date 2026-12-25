@@ -1,0 +1,11 @@
+{
+  "url": "https://codeload.github.com/casiez/OneEuroFilter/zip/3e2b68b692be3465444057698819ac258ddcdc71",
+  "sha256": "bfe9425c65c6e80679d6e15a35d09c58ff4c61473db9b5855fdcbd64ccc0edb6",
+  "files": {
+    "README.md": "dd3f290737ea2c6432ab064608fd44f2d128dfad7841ac1ab047888b8529b41f",
+    "javascript/OneEuroFilter.js": "5c3d876a98d1592aaedb85818b4a6102dd6a0c0e9237f19d584096d8924a02a7",
+    "javascript/package.json": "4c075cc9db695324371c18cff3fa4f380d774cde4b5d531101700aa049e39d0c"
+  },
+  "repo": "casiez/OneEuroFilter",
+  "revision": "3e2b68b692be3465444057698819ac258ddcdc71"
+}

@@ -1,0 +1,33 @@
+/* Motion 2 */
+:root{--right:clamp(292px,22.6vw,366px)}
+.tabs button{padding-inline:5px}
+#lab{padding:9px 13px 12px;gap:9px}
+.labgroup{display:flex;flex-direction:column;gap:6px}
+.labgroup+.labgroup{padding-top:8px;border-top:1px solid #394049}
+#lab .cap{display:flex;height:21px;align-items:center;justify-content:space-between;color:#ecf0f7}
+.cap b .icon{color:var(--mint)}
+.cap span,.cap button{font-size:11px;color:#a3b5c9;letter-spacing:.3px}
+#lab .cap button{color:var(--mint);padding:2px 6px}
+#lab .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:7px}
+.inout,.scanrow{display:flex;gap:3px;align-items:center;min-width:0}
+.inout{background:#171b20;border:1px solid #38424b;border-radius:5px}
+#lab .inout input{padding:0 3px;border:none;text-align:center;font-family:Consolas;flex:1;height:25px;font-size:13px}
+#lab .inout button{border:none;color:#a3bdcc;height:26px;font-size:11px}
+#lab button,#lab select{height:29px;padding:3px 8px;gap:6px;font-size:12px}
+#lab select{width:100%;text-overflow:ellipsis}
+#lab button{border:1px solid #404b57}
+#lab button .icon{width:15px;height:15px}
+#lab button.tinted,#lab button.selected{border-color:#37625e}
+#lab input[type=range]{height:11px;padding:0;width:100%;margin:2px 0}
+#scan{flex:1}
+#measure{padding:8px 10px;background:#1a2229;border-radius:5px;color:#acdddc;line-height:1.35;font-size:12px;flex-shrink:0}
+#measure.warn{color:#ffbd77}
+#clips .pack{color:#86b8ff;letter-spacing:.5px;font-size:10px}
+@media(max-height:939px){#lab{gap:6px}.labgroup{gap:4px}.labgroup+.labgroup{padding-top:5px}#lab button,#lab select{height:26px}}
+@media(max-width:1160px){#viewTools button{padding-inline:5px}#viewTools{padding-inline:6px;gap:3px}#hint{font-size:10px}#time{font-size:11px}.transport{gap:3px}}
+#measure{position:sticky;bottom:0;box-shadow:0 3px 6px #192026}
+#deflect:enabled{border-color:#c07948;background:#553b2c;color:#ffc288}
+@media(min-height:855px) and (max-height:939px){#lab{gap:6px;padding:8px 12px}#lab .labgroup{gap:5px}.labgroup+.labgroup{padding-top:6px}#lab .cap{height:20px}#lab .duo button,#lab .duo select{height:27px}#measure{padding-block:6px}}
+#filters button{padding-inline:4px}
+#kinFilter{color:#97c1ff}
+#kinFilter.selected{background:#2f4765;color:#c4e1ff}

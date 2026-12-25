@@ -1,0 +1,20 @@
+{
+  "url": "https://registry.npmjs.org/three-mesh-bvh/-/three-mesh-bvh-0.10.1.tgz",
+  "integrity": "iFaMOwSfUV34x6t5b5rxjfQ/uiobViRUh2xEZhFsNjsFB20mYeNfSSkLgSibysLuxMA0yPXhSrXiTvZNBjKRIw==",
+  "files": {
+    "src/core/cast/closestPointToGeometry_indirect.generated.js": "b233234d031601808be957a1f2eb37a8d4d7389f3522861b904d35ccfaa6d9d7",
+    "src/core/cast/closestPointToGeometry.generated.js": "0f981858f3971a6e1a86f4597fe02c0028e9c826ec213cc3b0cb0ffe2c040913",
+    "src/core/cast/intersectsGeometry_indirect.generated.js": "cba4c920f9cadb170de37db74655a980c9e34b90ec14e0656969adfbfb79929e",
+    "src/core/cast/intersectsGeometry.generated.js": "c618a6af5c7e0649240b54bae66f57de0c33cda9f5eef9b35d775fc5891ba2ad",
+    "src/core/utils/iterationUtils_indirect.generated.js": "36ca2be43e2776b3de3d32f45a47f53ac7b1aa241396e8199556cdb64b5ade5c",
+    "src/core/utils/iterationUtils.generated.js": "900ed65be866c9f5e39adc523f68c0ecb1c7235d03cff965b7b72378bfd4f58e",
+    "src/core/cast/raycast_indirect.generated.js": "f79f555746239cb40e44725a0aeb984b2e75dff52dd80240262ba67277c2256a",
+    "src/core/cast/raycast.generated.js": "1c407d03e79ad3acd2a809f2394465a8198b6eca8b7ae2131997bf0733180b04",
+    "src/core/cast/raycastFirst_indirect.generated.js": "8efaf7e0d0e263717fc5c3d935c77f636e4e2148600006f6c839ce8796639393",
+    "src/core/cast/raycastFirst.generated.js": "8906575ba7a4e69a89816ae8744139640bc8976d4ed28de4cb2f4bd99225d873",
+    "src/core/cast/refit_indirect.generated.js": "97fa130b81de7f568abfba9eb0e2186512f9b3d027fa88c6521aca909e981c5f",
+    "src/core/cast/refit.generated.js": "7dfe122498f14ac79cd4e74bd77872a4401ee6b6bf4a93ad97f80790f189af35",
+    "src/utils/Revision_indirect.generated.js": "e85e58bcd2369855ec1181b228c49664882bb698c5e17f487722a87e51c2add4",
+    "src/utils/Revision.generated.js": "e85e58bcd2369855ec1181b228c49664882bb698c5e17f487722a87e51c2add4"
+  }
+}

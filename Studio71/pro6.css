@@ -1,0 +1,45 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+body .seg.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:4px 9px 2px;gap:2px}
+body .seg.tabs button{font-size:12px;padding:4px;line-height:16px;height:25px}
+body .seg.tabs [data-tab=pro6]{color:#80e3d7}
+#pro6 {padding:10px 12px;gap:10px;min-width:0}
+#pro6 > *{flex-shrink:0;min-width:0}
+#pro6 .switch6{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:3px}
+#pro6 .switch6 button{padding:5px 1px;justify-content:center;font-size:12px}
+#pro6 .switch6 .selected{color:#142e2d;background:#76dfce;font-weight:650}
+#pro6 .pro6info{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#pro6 .pro6info span{color:var(--lo);font-size:11px;font-variant-numeric:tabular-nums}
+#pro6 .pro6info b{font-size:14px}
+#pro6 .pro6info button{font-size:11px;padding:4px 6px;color:#bfe2ff;border:1px solid #40536a}
+#pro6 :is(select,input,button,canvas){min-width:0;max-width:100%}
+#pro6 .work6{overflow-wrap:anywhere}
+#draw6{display:grid;gap:11px}
+#draw6 canvas{touch-action:none;cursor:crosshair;width:100%;border:1px solid #384653;border-radius:7px;background:#14191f}
+#draw6 .drow{display:flex;gap:6px;align-items:center;justify-content:space-between}
+#draw6 button{justify-content:center;min-height:31px;border:1px solid #495766}
+#draw6 output{color:var(--mint);font-size:12px}
+#draw6 input{flex:1}
+#draw6 p{font-size:12px}
+#draw6 select{flex:1}
+#pro6 .warn{color:#ffd6a0}
+#ik6 .fb6 .label,#ik6 .pair{display:flex;align-items:center;gap:6px;justify-content:space-between;margin-bottom:5px}
+#ik6 .pair>*{flex:1;min-width:0}
+#ik6 button,#map6 button{justify-content:center;border:1px solid #415261;background:#2c3640;min-height:29px}
+#pro6 [data-apply],#pro6 [data-map="apply"]{background:#72dccb;color:#122925;font-weight:600}
+#pro6 [data-map="apply"]:disabled{background:#354454;color:#bfccde}
+#ik6 .fb6 small{color:#bdcddc}
+#ik6 .fb6{overflow:visible}
+#pro6 .work6:not([hidden]){padding-bottom:12px}
+#graph6 .c6bar strong{display:none}
+#pro6 .pro6info span{white-space:nowrap}
+#pro6 .pro6info b{font-size:13px}
+#draw6 canvas{max-height:160px}
+#draw6 .drow button{flex:1;padding:4px}
+#draw6 label{display:flex;align-items:center;gap:8px}
+#draw6 input[type=checkbox]{width:16px;flex:none;height:16px;margin:0}
+#draw6{gap:7px}
+#draw6 .drow button{min-height:26px}
+#draw6 canvas{max-height:145px}
+#draw6 output:empty{display:none}
+#pro6 .work6 canvas{display:block}
+

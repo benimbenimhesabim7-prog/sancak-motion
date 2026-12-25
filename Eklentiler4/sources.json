@@ -1,0 +1,382 @@
+{
+  "vision/wasm/vision_wasm_internal.js": {
+    "url": "https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-0.10.21.tgz",
+    "bytes": 204284,
+    "sha256": "4a97e2520ba506c680ecd6ba6acfb146888afa0e2746d57f205352bc6ebb82eb"
+  },
+  "vision/wasm/vision_wasm_nosimd_internal.js": {
+    "url": "https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-0.10.21.tgz",
+    "bytes": 204137,
+    "sha256": "927def7b465c51b86e4b3060f93646aca4e27121f4b8fc0483786e407ea9cf1f"
+  },
+  "vision/package.json": {
+    "url": "https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-0.10.21.tgz",
+    "bytes": 592,
+    "sha256": "18e96c370b666f1f6b096c96255f19a4750522d207cff5dc721aeb4c4e4da701"
+  },
+  "vision/README.md": {
+    "url": "https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-0.10.21.tgz",
+    "bytes": 8937,
+    "sha256": "7ba4e6e531c8a158020d545025024ab636e0e54bbcdd01dbc37b618506ef3d2e"
+  },
+  "vision/vision_bundle.mjs": {
+    "url": "https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-0.10.21.tgz",
+    "bytes": 137735,
+    "sha256": "40f4123dfcd75cfa58add046919cc6f52fde66f009ff582997c09ba54c6ba27c"
+  },
+  "vision/vision.d.ts": {
+    "url": "https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-0.10.21.tgz",
+    "bytes": 123366,
+    "sha256": "7f348fe19a71756057ba4358b7d13d3162e9400dc3965845c015145f53a0ab67"
+  },
+  "vision/wasm/vision_wasm_internal.wasm": {
+    "url": "https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-0.10.21.tgz",
+    "bytes": 9574032,
+    "sha256": "f00ec4731faa23b3e714d00e88d4d10e2df5c0a427d3a2b4ae6e3526fdd14ef7"
+  },
+  "vision/wasm/vision_wasm_nosimd_internal.wasm": {
+    "url": "https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-0.10.21.tgz",
+    "bytes": 9448638,
+    "sha256": "3821ea9b1f7fb8c549ef2a064ef5c85750bf375c545a49fd6eea0df44a95f1f4"
+  },
+  "kalidokit/dist/PoseSolver/calcArms.js": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 3142,
+    "sha256": "691cfa1008da114ef23dfd8d6fed34fa7a12f92a4beb388b40a3b057ea70d70a"
+  },
+  "kalidokit/dist/FaceSolver/calcEyes.js": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 7183,
+    "sha256": "eb8926d0dea60b0119a4f94be875da57b25fc7de11a3b6470a17e57915b23550"
+  },
+  "kalidokit/dist/FaceSolver/calcHead.js": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 1936,
+    "sha256": "1159fdcff4f500a8d6aad0de40c819d39ca03aabd19e7819dea8cfc9fb0babed"
+  },
+  "kalidokit/dist/PoseSolver/calcHips.js": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 2935,
+    "sha256": "79893f3e0513409842fdf9a251ca0e14054e498257366d7bfc1ce27d97e4f456"
+  },
+  "kalidokit/dist/PoseSolver/calcLegs.js": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 3098,
+    "sha256": "668184ddcffb713716277960e52972ae1273df779bc5604466345662d4d68a34"
+  },
+  "kalidokit/dist/FaceSolver/calcMouth.js": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 2323,
+    "sha256": "4350ae85a875e5bb20e01b839da67e121c979892ea82e1a34a96fd2a6c5e25ef"
+  },
+  "kalidokit/dist/constants.js": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 120,
+    "sha256": "3b993e2c4971d11e175163924a347ad20b41e45985e8618dc355993ad38855d9"
+  },
+  "kalidokit/dist/utils/euler.js": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 981,
+    "sha256": "63176bc886e91c48b1ed012382b1f1bde5fcecfaf0e21e1eb12d612934c5c414"
+  },
+  "kalidokit/dist/utils/helpers.js": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 5812,
+    "sha256": "e2aaf56353a19faee928f95c6d9af227a84bf9ff2f3c943fe0f225bbb7de4335"
+  },
+  "kalidokit/dist/FaceSolver/index.js": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 2248,
+    "sha256": "21af945feed337b66efff97f90fe66c2edf20043110cd77b9e2a0e964a02c678"
+  },
+  "kalidokit/dist/HandSolver/index.js": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 5611,
+    "sha256": "f26ffc81f0d65ce4fbc89320bfc9c587a913168b9df7dd0a8e769c802927a430"
+  },
+  "kalidokit/dist/index.js": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 303,
+    "sha256": "ed4044b0afd9cd00e03a85b2202ce062e5ccf6f4296b001f5b04bf5b6f79fbbd"
+  },
+  "kalidokit/dist/PoseSolver/index.js": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 4368,
+    "sha256": "25656e9786188e51f8d0a396edede8eb933678ce94a94250e40585cc4664fcfc"
+  },
+  "kalidokit/dist/kalidokit.es.js": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 35520,
+    "sha256": "6ec0fad85b79678ba587efb24f474b04e65ecc871bd4c6b2f6c626f3b3a2abc8"
+  },
+  "kalidokit/dist/kalidokit.umd.js": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 17642,
+    "sha256": "37d49d752f40fbe476eb2dce6e89e18814945f33b84bf7363a2f5bdc61785748"
+  },
+  "kalidokit/dist/Types.js": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 11,
+    "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+  },
+  "kalidokit/dist/utils/vector.js": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 14776,
+    "sha256": "1d778cfbc53bac4d770b0f0125571e11908ba98df1524f1e655983e9d4937c37"
+  },
+  "kalidokit/package.json": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 2039,
+    "sha256": "3572307bcce4717ef1bebf4342a4dfcf5112672703b0c222f013facdd174280e"
+  },
+  "kalidokit/LICENSE.md": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 1067,
+    "sha256": "5f87543ab2826461fed78bcaa686478d0c3c17e702e638b20379ab2dd9dc300a"
+  },
+  "kalidokit/README.md": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 11116,
+    "sha256": "d8b8b99c0592872fde83aced176b18332003edb2d602259a4295b774bce16575"
+  },
+  "kalidokit/dist/PoseSolver/calcArms.d.ts": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 1136,
+    "sha256": "2e157d7521a4a8ca5beb47758ab1c0fac86df6d61448ab718a37fd7763d55c95"
+  },
+  "kalidokit/dist/FaceSolver/calcEyes.d.ts": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 3014,
+    "sha256": "3977aef7c55e3750df0b643ab259ad0fc4c2b8a42b26c3121e94fc8a86bb4414"
+  },
+  "kalidokit/dist/FaceSolver/calcHead.d.ts": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 779,
+    "sha256": "42f036ac94c225e92efb3b670e0675681da12df5e56fc59abc17cae733ab5073"
+  },
+  "kalidokit/dist/PoseSolver/calcHips.d.ts": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 731,
+    "sha256": "9912e8ad4208fb714f1f0509ff1f1bf43a382a6617c24f6326f3f4aed41bf73f"
+  },
+  "kalidokit/dist/PoseSolver/calcLegs.d.ts": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 1021,
+    "sha256": "abae25997819fece3bf61d3751a7d12e04c31cea4b5128dc9a07654f46b7a49c"
+  },
+  "kalidokit/dist/FaceSolver/calcMouth.d.ts": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 331,
+    "sha256": "20ec33dc1c485d6f78af1068cb70582606d459ba86318dd8f015a81c374c6d66"
+  },
+  "kalidokit/dist/constants.d.ts": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 144,
+    "sha256": "1d6c68c393fdea3caca9cd8e05108e5d017b5044e5346a13d7b88d5805b93292"
+  },
+  "kalidokit/dist/utils/euler.d.ts": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 430,
+    "sha256": "ee08c028182880815c57b0c2ce68a5b8f57eeff39999b89b08f177e1ed45a8ab"
+  },
+  "kalidokit/dist/utils/helpers.d.ts": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 6340,
+    "sha256": "b7ae80776d347d94370e7543c549e9317c156e8fc2051f8d045cdfee37f7eed3"
+  },
+  "kalidokit/dist/FaceSolver/index.d.ts": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 857,
+    "sha256": "2387268657796da8b2cfb834a36d7ed3403e89ece995f6df09532353b195a9ac"
+  },
+  "kalidokit/dist/HandSolver/index.d.ts": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 386,
+    "sha256": "140d41c0469ba91369cafa84ae864bd9621c76e56e5e77f20d2558d47fabdf54"
+  },
+  "kalidokit/dist/index.d.ts": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 272,
+    "sha256": "66e644aa64116bcbb91cd16f41a1edce0c751333944001d7a0088d1da49012a5"
+  },
+  "kalidokit/dist/PoseSolver/index.d.ts": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 2364,
+    "sha256": "4b9d9db4a33326f0e8d54ccd803e689ccc37b78b1cea8278478e38b542d35cd3"
+  },
+  "kalidokit/dist/Types.d.ts": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 3313,
+    "sha256": "fd0ef68440af4d255cb230ba2ce5f13ef187315e5cc9d5246238469f0e86c01e"
+  },
+  "kalidokit/dist/utils/vector.d.ts": {
+    "url": "https://registry.npmjs.org/kalidokit/-/kalidokit-1.1.5.tgz",
+    "bytes": 6848,
+    "sha256": "376fe2343d8af4dbe7a33bcd6829f199e7db9f34e1d820dce6342650922dea3e"
+  },
+  "resample/dist/keyframe-resample-browser.cjs": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 11268,
+    "sha256": "cc1ba1922b6b97676fac7f5139438752fec8f60ebd63ef59d3c109c8ddb29ef0"
+  },
+  "resample/dist/keyframe-resample-compat.cjs": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 19855,
+    "sha256": "9dadf7f61bd18349b1caa980474126c64676fdbefae033f767648603b36b9d63"
+  },
+  "resample/dist/keyframe-resample-node.cjs": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 10262,
+    "sha256": "d4acd142aea4f43e924714bcc09758fe1803c2e3dfa6271dbec5efa4ec464a73"
+  },
+  "resample/dist/keyframe-resample-browser.modern.js": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 10041,
+    "sha256": "2742ef9edac9cb798986dc6f8c99164d76318786a54f93cc06f5cb80bd5cbc45"
+  },
+  "resample/dist/keyframe-resample-compat.modern.js": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 18823,
+    "sha256": "ed1b05cda1e1993a2d24989ee05ed152229bdff4d00ae8a291df075b229307ab"
+  },
+  "resample/dist/keyframe-resample-node.modern.js": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 9978,
+    "sha256": "c96fbd338aac3eb8dce5ca5282cdbeb3698f4fbe20faf68f12dd2ecf0d6464b3"
+  },
+  "resample/dist/release.js": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 3680,
+    "sha256": "b5b96d737e5bf758a12ec39bef2e1c8c06ba972be9d6b1c20450c155dfa66448"
+  },
+  "resample/package.json": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 3017,
+    "sha256": "640faea38b0edc4f08de6946b619daf7188c7de9149d0d4299ac1ce3502f9e49"
+  },
+  "resample/assembly/tsconfig.json": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 76,
+    "sha256": "bf6debf4e073d378f7951394a2ecc425aa3b3896153d2e14299d81c638aaa3b0"
+  },
+  "resample/LICENSE.md": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 1552,
+    "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004"
+  },
+  "resample/README.md": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 4787,
+    "sha256": "1f1b924a0d227c780f12decf8d95821b5005e940f9cd3484ea85304de7213cb6"
+  },
+  "resample/dist/bindings.d.ts": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 226,
+    "sha256": "0b129cac21a620679597f5e2d6584c349cc3a6a2430cededeed5dd31f869744a"
+  },
+  "resample/src/bindings.ts": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 6165,
+    "sha256": "1d1c29995ec22f51890dd78676fe5e5815fcecb6f9c206251d3198fe10ba3477"
+  },
+  "resample/dist/constants.d.ts": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 278,
+    "sha256": "99f623e4098092e92aa90e0ce5528afb261976a68e7fdfa2127ca2a44c155f4a"
+  },
+  "resample/src/constants.ts": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 362,
+    "sha256": "451dd8592b238d36b0945c037cedb8edc7a059dee2aedaa7175e649923a9b82a"
+  },
+  "resample/src/global.d.ts": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 15,
+    "sha256": "be179fcf7bbc53ebd35461556b67f6c1c77272b540d511bb365a039d5a387cc0"
+  },
+  "resample/dist/index.d.ts": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 115,
+    "sha256": "1ace9b7191b127e0747d89afa904fa3dd500fb12d58a60b7acfb429d9fe4e67f"
+  },
+  "resample/src/index.ts": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 115,
+    "sha256": "1ace9b7191b127e0747d89afa904fa3dd500fb12d58a60b7acfb429d9fe4e67f"
+  },
+  "resample/dist/release.d.ts": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 1108,
+    "sha256": "3771c44aae2fb950d38f08d98184e47f13c1d5132243af0b094962fd94eea072"
+  },
+  "resample/assembly/resample.ts": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 4802,
+    "sha256": "fc76ca9a549737d4c904935f53d37713524b212ceace5754fbde72cbea83098d"
+  },
+  "resample/dist/resampleDebug.d.ts": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 188,
+    "sha256": "79b196de0cab51775171b11bccc1e31b58542dfab5e456c1dd2fdb7957d822b6"
+  },
+  "resample/src/resampleDebug.ts": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 4467,
+    "sha256": "2992b4b7d87a44ae80ca558e090a33d7a194e434575003ae3e2daae7aa3b2b0a"
+  },
+  "resample/dist/wasm.browser.d.ts": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 103,
+    "sha256": "9e92efe47347eaa80d071a6c5b5cd1c77d59b9afa183b18be0b8275904108fd5"
+  },
+  "resample/src/wasm.browser.ts": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 270,
+    "sha256": "1a1a595de2ddfac33d0d510d24f2e2abc770727320cd273249fa735ca9a82bcb"
+  },
+  "resample/dist/wasm.compat.d.ts": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 62,
+    "sha256": "b20f98addce49b1e6b4c595bb6268f3987927682bc3ef3db6bd712c290de0338"
+  },
+  "resample/src/wasm.compat.ts": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 284,
+    "sha256": "a722bbee40ab4cd045ae7a4ca2616e86700b1eaf9f6d0a9e472d95373b553239"
+  },
+  "resample/src/wasm.env.ts": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 205,
+    "sha256": "24144034f967fefa5de293b3e15a29a1954062aae9fdadad912fd04c0255f6ed"
+  },
+  "resample/dist/wasm.node.d.ts": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 62,
+    "sha256": "b20f98addce49b1e6b4c595bb6268f3987927682bc3ef3db6bd712c290de0338"
+  },
+  "resample/src/wasm.node.ts": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 258,
+    "sha256": "cb445e580e0f8833e0e1bb43c178c3f690778f9ddc5123df2e3b804a12725305"
+  },
+  "resample/dist/release.wasm": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 6646,
+    "sha256": "635b13c3abf0f79ffb2eff8f2702d33acfb7548e91e22995f5b35acc83f5de9c"
+  },
+  "resample/dist/release.wat": {
+    "url": "https://registry.npmjs.org/keyframe-resample/-/keyframe-resample-0.1.0.tgz",
+    "bytes": 54212,
+    "sha256": "57f947eaefe22cb9382c82d57e062078c264f6a7855fcce2307aaf8923cf5eef"
+  },
+  "vision/LICENSE-APACHE": {
+    "url": "https://raw.githubusercontent.com/google-ai-edge/mediapipe/v0.10.21/LICENSE",
+    "bytes": 12331,
+    "sha256": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8"
+  },
+  "vision/pose_landmarker_lite.task": {
+    "url": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
+    "bytes": 5777746,
+    "sha256": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a"
+  }
+}

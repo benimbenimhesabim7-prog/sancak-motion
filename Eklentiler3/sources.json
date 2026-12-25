@@ -1,0 +1,34 @@
+{
+  "d3-polygon/LICENSE": {
+    "source": "https://github.com/d3/d3-polygon/blob/cde6c67cb8e8638b3f77219c4316f38457937d34/LICENSE",
+    "sha256": "2a6d2d5f32ba0b755ddbc1c833f766e30cdbe6ebe9a6d4e3e24427721f0b63d3"
+  },
+  "d3-polygon/src/hull.js": {
+    "source": "https://github.com/d3/d3-polygon/blob/cde6c67cb8e8638b3f77219c4316f38457937d34/src/hull.js",
+    "sha256": "515a87b6aa2bce5bf289a31399143653f68b3d3f2e21a39c7e49e96453d9691f"
+  },
+  "d3-polygon/src/cross.js": {
+    "source": "https://github.com/d3/d3-polygon/blob/cde6c67cb8e8638b3f77219c4316f38457937d34/src/cross.js",
+    "sha256": "c65a6128c47cf09bb390401073709c19f409d6d51cb41a6a6af4ef7b3267cc21"
+  },
+  "d3-polygon/src/contains.js": {
+    "source": "https://github.com/d3/d3-polygon/blob/cde6c67cb8e8638b3f77219c4316f38457937d34/src/contains.js",
+    "sha256": "d9c2c1d0ca115da179165eef3af493a989915ef8c3826bf11513c5a272c1f245"
+  },
+  "bezier-easing/LICENSE": {
+    "source": "https://github.com/gre/bezier-easing/blob/687cbdfebba7edb2428c4760e035a6944a03f4d9/LICENSE",
+    "sha256": "32bfd1097d45b41ca6792bf07b389b26ee4045e7f7db28349f4199eef889c516"
+  },
+  "bezier-easing/src/index.js": {
+    "source": "https://github.com/gre/bezier-easing/blob/687cbdfebba7edb2428c4760e035a6944a03f4d9/src/index.js",
+    "sha256": "5c5cb5b7ce28e959176b1d41daa958080baf1a0a63396d86d0a261ede8a54a30"
+  },
+  "react-motion/LICENSE": {
+    "source": "https://github.com/chenglou/react-motion/blob/9e3ce95bacaa9a1b259f969870a21c727232cc68/LICENSE",
+    "sha256": "b6668b94bd2da751d4441d406a86488f8f0f66a2af63bb48e9684d39ea68069b"
+  },
+  "react-motion/src/stepper.js": {
+    "source": "https://github.com/chenglou/react-motion/blob/9e3ce95bacaa9a1b259f969870a21c727232cc68/src/stepper.js",
+    "sha256": "393f1c12c94e8cf89bd0c1cbb438ff38a375cdac35ca402e52be7123113d1d5e"
+  }
+}

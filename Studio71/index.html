@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; object-src 'none'">
+<title>Sancak Motion 7.1</title>
+<script src="../Eklentiler2/simplify-js/simplify.js"></script>
+<link rel="stylesheet" href="skin.css"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="atelier.css"><link rel="stylesheet" href="motion5.css">
+<script type="importmap">{"imports":{"three":"../Runtime/three/build/three.module.js","three/addons/":"../Runtime/three/examples/jsm/","@dimforge/rapier3d-compat":"../Runtime/rapier/rapier.es.js"}}</script>
+<link rel="stylesheet" href="pro6.css"><link rel="stylesheet" href="talim.css"></head><body>
+<header>
+<div class="brand"><svg width="33" height="35" viewBox="0 0 33 35"><path fill="#50d7cf" d="M3 10 27 1l-4 7-15 6 18 6-4 7L0 19Z"/><path fill="#79a9ff" d="m10 30 15-6 4-6-10-4 8-3 6 3-6 14-20 7Z"/></svg><div>Sancak <b>Motion 7.1</b><small>ANİMASYON STÜDYOSU</small></div></div>
+<button id="openCourt" disabled hidden style="display:none" data-i="swords">Kılıç talimi</button><button id="import" data-i="file-up">İçe aktar</button><input type="file" id="files" hidden accept=".glb,.fbx,.sancak">
+<button id="save" data-i="save" title="Düzenlenebilir proje kaydet • Ctrl + S">Kaydet</button>
+<div class="sep"></div><button id="undo" title="Geri al • Ctrl + Z" data-i="undo-2"></button><button id="redo" data-i="redo-2" title="Yinele • Ctrl + Y"></button>
+<div class="stretch"></div><button id="folder" data-i="folder-open">Çıktılar</button>
+<button id="help" data-i="circle-help" title="Kılavuz"></button>
+<button class="primary" data-i="arrow-down-to-line" id="export">Dışa aktar <span data-i="chevron-down"></span></button>
+</header>
+<main>
+<aside id="library">
+ <div class="head"><span data-i="library-big">Varlıklar</span><small id="total"></small></div>
+ <div class="pad"><div class="field"><span data-i="person-standing"></span><select id="models" title="Karakteri değiştir"></select></div>
+ <div class="seg" id="archive"><button class="selected" id="listClips">Klipler</button><button id="listTakes">Talimler · 48</button></div>
+ <div class="field"><span data-i="search"></span><input id="search" type="search" placeholder="Hareket ara…" spellcheck="false"></div>
+ <div class="seg" id="filters"><button class="selected" data-mode="all">Tümü</button><button data-mode="fight">Savaş</button><button data-mode="walk">Hareket</button><button id="kinFilter" data-mode="kin" title="KinemIQ · 35 yeni hareket">K 35</button></div>
+ </div><section id="clips"></section>
+ <div class="tray" id="assetFoot"><span data-i="hard-drive"></span> Yerel kütüphane</div>
+</aside>
+<article>
+ <div class="head" id="viewTools">
+ <button data-i="box" id="view">Perspektif</button><div class="sep"></div>
+ <button id="boneView" data-i="bone" title="İskeleti göster • B"></button>
+ <button id="rotate" data-i="rotate-3d" title="Kemik döndür • E"></button>
+ <button id="ik" data-i="move-3d" title="İki kemikli IK • Eli veya ayağı sürükle • W">IK</button><div class="sep"></div>
+ <button id="wire" data-i="waypoints" title="Tel kafes"></button>
+ <button id="floor" data-i="grid-3x3" class="selected" title="Zemin ızgarası"></button>
+ <button id="light" data-i="sun" title="Işık düzeni"></button>
+ <div class="stretch"></div>
+ <button id="frame" data-i="focus" title="Kadrajı ortala • F"></button>
+ <button id="wide" data-i="maximize" title="Panelleri aç ve kapat • Tab"></button>
+ </div>
+ <div id="viewport"><div class="info"><div id="title"></div><div id="stats"></div></div>
+ <div id="overlay"><canvas id="plane3"></canvas><div id="knots"></div><div id="points"></div></div>
+ <div id="assistTools"><button id="puppet" class="selected" title="Kontrol noktalarını aç / kapat • P" data-i="move-3d">Noktalar</button><button id="support3" class="selected" data-i="scale">Denge</button><button id="trace3" data-i="waypoints">Merkez izi</button><button id="path3" title="Seçili eklemin yolunu göster. İz üzerindeki bir noktaya tıklayarak o kareye git." data-i="activity">Eklem izi</button></div>
+ <div id="legend3" hidden></div>
+ <div id="axis"><svg viewBox="0 0 64 64" width="58"><g stroke-width="2"><path d="M27 40V12" stroke="#72a8ff"/><path d="m27 40 25 7" stroke="#f07773"/><path d="m27 40-17 10" stroke="#8dd382"/></g><g font-family="Segoe UI" font-size="10" font-weight="700" text-anchor="middle"><text fill="#92bdff" x="27" y="10">Z</text><text fill="#ff8c88" x="57" y="50">X</text><text fill="#9fea95" x="6" y="56">Y</text></g></svg></div>
+ <div id="hint"><span data-i="mouse">Döndür</span><span>Sağ tuş · Kaydır</span><span>F · Odakla</span></div>
+ <div id="wait"><div class="spin"></div><span id="waiting">Sahne kuruluyor…</span><button hidden id="stop5">İptal</button></div>
+ <div id="toast" hidden></div></div>
+</article>
+<aside id="side">
+ <div class="head"><span data-i="sliders-horizontal">Ayrıntılar</span><small id="mode">POZ</small></div>
+ <div class="seg tabs"><button data-tab="pro6">Gelişmiş</button><button data-tab="create5">Üret</button><button data-tab="atelier">Atölye</button><button data-tab="studio" class="selected">Pozla</button><button data-tab="lab">Klip</button><button data-tab="pose">İskelet</button><button data-tab="sim">Fizik</button><button data-tab="work">Araçlar</button></div>
+ <div id="pro6" class="tab" hidden>
+ <div class="seg switch6"><button data-pro="ik6">Gövde</button><button data-pro="graph6">Eğri</button><button data-pro="draw6">Çizim</button><button data-pro="map6">Aktar</button></div>
+ <div class="pro6info"><b id="proLabel"></b><span id="proRange"></span><button id="bounds6" title="Giriş ve çıkış karelerini düzenle">Aralık</button></div>
+ <div class="work6" id="ik6"></div><div class="work6" id="graph6" hidden></div><div class="work6" id="draw6" hidden></div><div class="work6" id="map6" hidden></div>
+ </div>
+ <div id="create5" class="tab" hidden>
+  <div class="banner5"><b>Kimodo</b><span id="ready5">DENETLENİYOR</span></div>
+  <div id="gpu5">Yerel donanım kontrol ediliyor…</div>
+  <div class="pair5"><select id="example5" aria-label="Örnek hareket komutu">
+    <option value="guard">Gard ve geri adım</option><option value="walk">Kararlı yürüyüş</option><option value="hit">Darbe ve toparlanma</option><option value="dodge">Yana kaçış</option><option value="swing">Kılıç hamlesi · V4</option><option value="lift">Kılıcı kaldır</option><option value="thrust">Çift elle hamle</option><option value="jump">Sıçrama</option><option value="custom">Kendi komutum</option></select>
+    <button id="reset5" title="Seçili örnek metne dön">Örneği yükle</button></div>
+  <label for="prompt5">Hareketi İngilizce tarif et</label>
+  <textarea id="prompt5" maxlength="280" rows="4" spellcheck="false" placeholder="A person takes two steps forward and stops."></textarea>
+  <div class="trio5">
+   <label>Süre<select id="duration5"><option value="60">2 sn</option><option value="90" selected>3 sn</option><option value="120">4 sn</option><option value="150">5 sn</option><option value="180">6 sn</option><option value="240">8 sn</option></select></label>
+   <label>Adım<select id="steps5"><option value="12">12</option><option value="25" selected>25</option><option value="40">40</option><option value="50">50</option></select></label>
+   <label>Tohum<input type="number" id="seed5" value="42" min="0" max="2147483647"></label>
+  </div>
+  <div class="pair5"><select id="profile5" aria-label="Hesaplama"><option value="auto">Otomatik · RTX</option><option value="eco">Düşük bellek</option><option value="cpu">İşlemci</option></select><select id="root5" aria-label="Kök hareketi"><option value="moving">Yer değiştir</option><option value="inplace">Yerinde</option></select></div>
+  <button class="primary" data-i="play" id="make5">Hareket üret</button>
+  <output id="info5" aria-live="polite">İnsan karakteri seç. Üretim mevcut klibin yerini alır. Ctrl + Z ile geri alabilirsin.</output>
+  <div class="divider5"><b>Yerel araçlar</b><button id="rescan5" title="Donanım bilgilerini güncelle">Yenile</button></div>
+  <div class="pair5"><button id="toolBlender5" title="FBX ve düzenlenebilir bir Blender sahnesi kaydet, Rigger ile aç">Rigger ile aç</button><button id="toolStunt5">Stunt Double</button></div>
+  <div class="pair5"><button id="toolRig5">JustRigIt</button><button id="toolFree5">FreeMoCap</button></div>
+  <small><button type="button" id="guide5">Kılavuz</button> &nbsp;30 FPS · Built with Meta Llama 3</small>
+ </div>
+ <div id="atelier" class="tab" hidden>
+  <div class="block">
+   <div class="label"><b data-i="film">Hareket yakala</b><span class="token">YEREL</span></div>
+   <p>İki kol ve eller görünsün. Bacaklar korunur.</p>
+   <input id="source4" type="file" hidden accept="image/jpeg,image/png,image/webp,video/mp4,video/webm">
+   <button class="primary" id="load4" data-i="file-up">Fotoğraf veya video seç</button>
+   <label>Etki<input id="mix4" type="range" min="5" max="100" value="75" step="5"><span id="gain4">%75</span></label>
+   <p>Fotoğraf bu kareye, video aralığa uygulanır · 6 sn</p>
+  </div>
+  <div class="block">
+   <div class="label"><b data-i="move-3d">Kare aralığı</b><strong id="span4">—</strong></div>
+   <div class="line4"><button id="in4">Başlangıç</button><button id="out4">Bitiş</button><button id="all4">Tümü</button></div>
+  </div>
+  <div class="block">
+   <div class="label"><b data-i="person-standing">İki elle tutuş</b></div>
+   <p>Önce Pozla sekmesinde iki eli hizala.</p>
+   <label class="joint4"><input id="share4" type="checkbox" checked>Yöneten el de uyum sağlasın · en çok 10 cm</label>
+   <div class="line4"><select id="lead4" aria-label="Yöneten el"><option value="1">Sağ el yönetir</option><option value="0">Sol el yönetir</option></select><button class="tinted" id="grip4">Tutuşu sabitle</button></div>
+  </div>
+  <div class="block">
+   <div class="label"><b data-i="scale">Performans</b></div>
+   <select id="profile4" aria-label="Önizleme profili">
+    <option value="eco">Tasarruf · 24 FPS</option><option value="balanced" selected>Dengeli · 30 FPS</option><option value="high">Ayrıntılı · 60 FPS</option>
+   </select>
+   <button id="probe4" title="Gövde ve bacakları kapsüllerle yaklaşık olarak tarar. Klip sekmesi ağ kesişimlerini denetler.">Kılıç temasını tara · 120 Hz</button>
+   <button id="thin4" title="Klip genelinde ara değerleri kontrol ederek gereksiz anahtarları kaldırır">Klip anahtarlarını azalt</button>
+  </div>
+  <output id="report4" aria-live="polite">Hazır · Ctrl + Z ile geri alabilirsin.</output>
+ </div>
+ <div id="studio" class="tab" hidden>
+  <div class="block">
+   <div class="label"><b data-i="move-3d">Nokta ile pozla</b><button id="scope" class="selected" title="El ile gövdeyi yönlendir, kalçayı taşırken ayakları koru">Gövde desteği</button></div>
+   <div class="pair"><select id="part3" aria-label="Kontrol noktası"></select><select id="width3" title="Pozdan önce ve sonra yumuşatılacak kare sayısı"><option value="1">Tek kare</option><option value="4">± 4 kare</option><option value="8" selected>± 8 kare</option><option value="15">± 15 kare</option><option value="30">± 30 kare</option></select></div>
+   <div class="nudges"><span>cm</span><label>X<input id="dx" type="number" value="0" min="-50" max="50" step="1"></label><label>Y<input id="dy" type="number" value="0" min="-50" max="50" step="1"></label><label>Z<input id="dz" type="number" value="0" min="-50" max="50" step="1"></label><button id="nudge" data-i="move-3d" title="Dünya eksenlerinde taşı"></button></div>
+   <div class="pair"><button id="shadows" title="Önceki ve sonraki pozu renkli göster • O" data-i="person-standing">Komşu pozlar</button><select id="offset" title="Poz aralığı"><option value="3">3 kare</option><option value="6" selected>6 kare</option><option value="10">10 kare</option><option value="15">15 kare</option><option value="24">24 kare</option></select></div>
+  </div>
+  <div class="block">
+   <div class="label"><b data-i="film">Etki aralığı</b><button id="entire">Tüm klip</button></div>
+   <div class="pair bounds">
+    <label><button id="from3">Giriş</button><input id="a3" type="number" min="0" aria-label="Giriş karesi"></label>
+    <label><input id="b3" type="number" min="1" aria-label="Çıkış karesi"><button id="to3">Çıkış</button></label>
+   </div>
+   <div class="strength"><span>Etki</span><input id="mix3" type="range" min="1" max="100" value="85"><output id="mixVal">%85</output></div>
+  </div>
+  <div class="seg sub"><button data-page="support" class="selected">Denge</button><button data-page="inertia">Dinamik</button><button data-page="clock">Zaman</button><button data-page="poses">Pozlar</button></div>
+  <div class="block" id="support">
+   <div id="balanceView">
+    <canvas id="topview" width="250" height="176" title="Üstten görünüş · daire ağırlık merkezinin izdüşümüdür"></canvas>
+    <div class="metrics"><small id="bState">Ağırlık merkezi</small><strong id="bMargin">—</strong><div class="feet"><span id="leftBoot">Sol</span><span id="rightBoot">Sağ</span></div></div>
+   </div>
+   <div class="pair"><select id="stance" title="Destek alanını belirleyen ayaklar"><option value="auto">Otomatik temas</option><option value="both">İki ayak</option><option value="0">Sol ayak</option><option value="1">Sağ ayak</option></select><button id="equilibrium" data-i="scale" class="tinted">Dengele</button></div>
+   <div class="pair"><button id="air" title="Klibin en uzun temassız aralığını bul">Uçuşu bul</button><button id="ballistic" title="Seçili aralıkta 9,81 m/s² ile hesapla">Sıçrama yayı</button></div>
+  </div>
+  <div class="block" id="inertia" hidden>
+    <div class="label"><b data-i="activity">İkincil hareket</b><small>120 Hz</small></div>
+    <select id="lagTarget"><option value="head">Baş ve boyun</option><option value="spine">Omurga</option><option value="arm">Üst kollar</option></select>
+    <div class="strength"><span>Sertlik</span><input id="stiffness" type="range" min="60" max="550" value="235"><output id="stVal">235</output></div>
+    <div class="strength"><span>Sönüm</span><input id="damping" type="range" min="6" max="55" value="23"><output id="dampVal">23</output></div>
+    <button id="spring" class="tinted">Gecikmeyi uygula</button>
+  </div>
+  <div class="block" id="clock" hidden>
+    <div class="label"><b>Zaman eğrisi</b><select id="preset"><option value=".32,0,.68,1">Yumuşak</option><option value=".55,0,.88,.4">Hızlan</option><option value=".12,.6,.45,1">Yavaşla</option><option value=".7,.03,.3,.97">Vurgu</option><option value=".25,.25,.75,.75">Doğrusal</option><option value="" disabled>Özel</option></select></div>
+    <canvas id="timing" width="580" height="196" title="Mavi ve altın kontrol noktalarını sürükle"></canvas>
+    <button id="warp" class="tinted">Zamanlamayı uygula</button>
+  </div>
+  <div class="block" id="poses" hidden>
+    <div class="label"><b data-i="person-standing">Poz panosu</b><small id="memoryLabel">Boş</small></div>
+    <select id="region"><option value="upper">Üst gövde</option><option value="left">Sol kol</option><option value="right">Sağ kol</option><option value="full">Tüm gövde</option></select>
+    <div class="pair"><button id="memorize">Pozu kopyala</button><button id="blendPose" class="tinted" disabled>Karıştır</button></div>
+    <button id="tween" class="tinted">Giriş ve çıkış arasını doldur</button>
+   </div>
+  <div class="note" id="result3"></div>
+  <button id="compare3" disabled title="Önceki düzenlemeyi karşılaştırmak için basılı tut">Önceki hâli göster · Basılı tut</button>
+ </div>
+ <div class="tab" id="lab" hidden>
+  <div class="labgroup">
+   <div class="cap"><b data-i="clapperboard">Klip düzeni</b><button id="allFrames">Tümü</button></div>
+   <div class="duo">
+    <div class="inout"><button id="markA" title="Geçerli kareyi başlangıç yap">Giriş</button><input type="number" id="inF" min="0" step="1" value="0" aria-label="Giriş karesi"></div>
+    <div class="inout"><input type="number" id="outF" min="1" step="1" value="1" aria-label="Çıkış karesi"><button id="markB" title="Geçerli kareyi bitiş yap">Çıkış</button></div>
+   </div>
+   <div class="duo"><select id="stretch" title="Klibe uygulanacak kalıcı hız"><option value=".5">0,5× hız</option><option value=".75">0,75× hız</option><option value="1" selected>1× hız</option><option value="1.25">1,25× hız</option><option value="1.5">1,5× hız</option><option value="2">2× hız</option></select><button id="cut" data-i="film" title="Sadece işaretli aralığı seçilen hızda tut">Kırp ve uygula</button></div>
+   <select id="successor" title="Klibin sonuna eklenecek hareket"></select>
+   <div class="duo"><select id="overlap" title="İki klibin üst üste bineceği kare sayısı"><option value="4">4 kare</option><option value="8" selected>8 kare</option><option value="12">12 kare</option><option value="18">18 kare</option></select><button id="append" data-i="combine" class="tinted" title="Seçilen hareketi yumuşak geçişle sona ekle">Birleştir</button></div>
+  </div>
+  <div class="labgroup">
+   <div class="cap"><b data-i="footprints">Temas kilidi</b><span>IK</span></div>
+   <select id="tips" title="Kilitlemek istediğin el veya ayak"></select>
+   <div class="duo"><button id="pin" data-i="target" title="Giriş karesindeki konum ve yönü koru">Sabitle</button><button id="autopin" data-i="sparkles" title="Alçak ve yavaş ayak basışlarını bul ve sabitle">Oto basış</button></div>
+   <button id="ground" data-i="axis-3d" title="Tabanın en alçak noktasına göre kalça yüksekliğini düzelt">Tabanı zemine oturt</button>
+  </div>
+  <div class="labgroup">
+   <div class="cap"><b data-i="activity">Hareket kalitesi</b><span id="filterVal">50%</span></div>
+   <input type="range" min="5" max="100" value="50" id="gain" aria-label="Titreşim filtresi gücü">
+   <div class="duo"><select id="part" title="Filtre kapsamı"><option value="upper">Üst gövde</option><option value="joint">Seçili kemik</option></select><button id="smooth" data-i="activity" title="One Euro Filter ile seçili aralıktaki titreşimi azalt">Yumuşat</button></div>
+   <div class="duo"><select id="tolerance" title="Kaynak anahtarlarındaki azami açısal hata"><option value=".05">0,05°</option><option value=".2" selected>0,2°</option><option value=".5">0,5°</option><option value="1">1°</option></select><button id="reduce" data-i="diamond" title="Tüm klipteki dönüş anahtarlarını azalt">Sadeleştir</button></div>
+  </div>
+  <div class="labgroup">
+   <div class="cap"><b data-i="scan-line">Hareket denetimi</b><span id="probeState"></span></div>
+   <div class="duo"><select id="track" title="İzlenecek uç"></select><button id="trail" data-i="waypoints" title="Yörüngeyi ve her beşinci kareyi göster">İzi göster</button></div>
+   <div class="scanrow"><button id="scan" data-i="sword" title="Kılıç ağının iskeletli gövdeyle temasını her karede ölç">Kılıcı tara</button><button id="deflect" data-i="sparkles" title="Sağ kolun konumunu ve açısını yumuşakça düzelt" disabled>Düzelt</button><button id="jumpHit" disabled data-i="chevron-right" title="Sonraki temas karesine git"></button></div>
+  </div>
+  <div id="measure" role="status"></div>
+ </div>
+ <div class="tab" id="pose" hidden>
+  <div class="field"><span data-i="search"></span><input type="search" id="filterBones" placeholder="Kemik ara…"></div>
+  <section id="bones"></section>
+  <div class="row"><b data-i="rotate-3d">Yerel dönüş</b><button id="reset" data-i="rotate-ccw" title="Dönüşü sıfırla"></button></div>
+  <div id="joint"></div><div id="xyz"></div>
+  <div class="keys"><button data-i="diamond" id="addkey" class="tinted">Pozu ekle</button><button id="delkey" title="Bu karedeki pozu sil" data-i="trash-2"></button></div>
+ </div>
+ <div class="tab" id="sim" hidden>
+  <h3 data-i="activity">Denge analizi</h3><p>İnsan vücudu için yaklaşık ağırlık merkezini ve izlediği yolu hesapla.</p>
+  <button class="tinted" id="balance" data-i="scale">Merkez izini göster</button>
+  <hr><h3 data-i="zap">Darbe simülasyonu</h3><p>OpenDMS fizik mankeniyle düşüş üret. Mankenin hareketini BVH olarak kaydedebilirsin.</p>
+  <label>İtme kuvveti <output id="powerOut">42</output></label><input type="range" min="8" max="110" value="42" id="power">
+  <select id="impact"><option value="UpperSpine">Göğüs</option><option value="Pelvis">Kalça</option><option value="LeftUpperArm">Sol kol</option><option value="RightUpperArm">Sağ kol</option></select>
+  <button class="tinted" data-i="play" id="simStart">Simülasyonu çalıştır</button>
+  <button id="return" data-i="rotate-ccw" disabled>Karaktere dön</button>
+  <button id="bvh" data-i="download" disabled>BVH kaydet</button>
+ </div>
+ <div class="tab" id="work" hidden>
+  <h3 data-i="bone">Kontrol iskeleti</h3><p>İnsan iskeletine Rigger kontrolleri ekle. İskeletsiz model için öne bakan dik T duruşu kullan.</p>
+  <button id="rig" class="tinted" data-i="waypoints">Kontrol rig’i oluştur</button>
+  <hr><h3 data-i="link">Fizik iskeleti</h3><p>Ragdoll Kitten ile eklem sınırları ve fizik gövdeleri oluştur.</p>
+  <button data-i="activity" id="ragdoll">Ragdoll oluştur</button>
+  <hr><h3 data-i="box">Blender çalışma dosyası</h3><p>İşlemler düzenlenebilir .blend dosyası üretir. Ana sahnen korunur.</p>
+  <button id="blend" data-i="file-box">Sahneyi hazırla</button>
+  <button class="tinted" id="open" data-i="folder-open" disabled>Son çalışmayı aç</button>
+  <p id="job"></p>
+ </div>
+</aside>
+</main>
+<footer>
+ <div class="transport"><b data-i="clapperboard">Zaman çizelgesi</b><div class="sep"></div>
+ <button id="start" data-i="skip-back" title="Başlangıç"></button><button id="prev" data-i="chevron-left" title="Önceki kare"></button>
+ <button id="play" data-i="play" title="Oynat / Duraklat • Boşluk"></button>
+ <button id="next" data-i="chevron-right" title="Sonraki kare"></button><button id="end" data-i="skip-forward" title="Son"></button>
+ <button class="selected" id="loop" data-i="repeat-2" title="Döngü"></button>
+ <span id="time"></span><div class="stretch"></div>
+ <button id="curves" data-i="activity" title="Seçili kemiğin yerel dönüş eğrileri • G">Eğriler</button>
+ <select id="ease" title="Poz anahtarları arası geçiş"><option value="smooth">Yumuşak</option><option value="linear">Doğrusal</option><option value="hold">Basamaklı</option></select>
+ <select id="speed" title="Oynatma hızı"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select><small>30 kare/sn</small></div>
+ <div class="timeline"><div class="track"><small>KARE</small><div data-i="film">Animasyon</div><div data-i="diamond" id="trackname">Poz anahtarları</div></div><canvas id="timeline"></canvas></div>
+</footer>
+<div class="status"><span id="status">Sahne yükleniyor</span><div class="stretch"></div><span id="engine">SANCAK MOTION &nbsp; / &nbsp; 7.1</span></div>
+<div id="menu" hidden><button id="fbx" data-i="file-box">Unreal için FBX</button><button id="glb" data-i="box">Sahne ve klip · GLB</button><button id="mp4" data-i="video" title="Giriş dahil, çıkış hariç · 30 kare/sn">Ön izleme · MP4</button><button id="cine" data-i="camera" title="Kılıçlı karakter, otomatik kadraj ve kamera hareketi">Takip kamerası · MP4</button><button id="exportBvh" data-i="activity" disabled>Fizik hareketi · BVH</button></div>
+<dialog id="dialog"><div class="row"><h2>Sancak Motion 7.1</h2><button id="close" data-i="x"></button></div>
+<p><b>Üret</b> sekmesinde bir insan karakteri ve örnek hareket seç. Kimodo tek kişinin vücut hareketini üretir. İngilizce kısa cümleler, net yön ve süre kullan. Nesneler, at ve parmaklar ayrıca ayarlanır. Atölye sekmesinde tutuşu ve kılıç temasını denetle. Aynı komutta farklı bir tohum yeni bir sonuç verir. Yerinde seçimi yatay kök hareketini kaldırır.</p>
+<p><b>Atölye</b> tek kişilik bir fotoğraftan veya videonun ilk 6 saniyesinden gövde ve kol hareketini alır. Ellerin göründüğü önden çekimleri tercih et. Dosya yerel olarak işlenir. Fotoğraf geçerli karenin iki yanına 10 karelik geçiş ekler. Video seçili aralığa uyar.</p>
+<p><b>İki elle tutuş</b> geçerli karedeki el hizasını korumaya çalışır. Önce elleri yerleştir. Gerekirse yöneten elin en çok 10 cm kaymasına izin ver. Turuncu uyarı, erişilemeyen hedefi belirtir.</p>
+<p><b>120 Hz</b> tarama, kılıç ve yaklaşık gövde hacimlerini kullanır. Sonucu Klip sekmesindeki ayrıntılı ağ taramasıyla doğrula. Anahtar azaltma tüm klibi işler. Önizleme hızının MP4 çıktısına etkisi yoktur.</p>
+<p><b>Klip</b> sekmesinde Giriş ve Çıkış düğmeleri o anki kareyi alır. Kırp, Sabitle, Yumuşat, İzi göster ve Tara bu aralığı kullanır. Birleştir daima klibin sonuna ekler. Sadeleştir tüm klibi işler.</p>
+<p><b>Sabitle</b> ilk karedeki yönü ve konumu korumaya çalışır. Basışı dar bir aralıkta seç. Oto basış düşük ve yavaş ayak hareketlerini bulur. Kilit çevresindeki üç kare geçişe katılır. Kılıç kontrolü, “Blade” veya “Çift ağız” adlı ayrı bıçak ağını tarar. Turuncu işaretlere sağ okla git. Düzelt düğmesi kısa temaslar için sağ kolun konumunu ve el açısını sınar. Tabanı zemine oturt, kalça yüksekliğini ayarlar.</p>
+<p>Hareket işlemleri poz anahtarlarını klibe işler. Açık oturumda Ctrl + Z ile geri alabilirsin. Kaydet her seferinde yeni bir proje oluşturur.</p>
+<p>FBX veya GLB aç. Bir hareket seç. İskelet listesinden bir kemik seçip dönüşünü ayarla ve <b>Pozu ekle</b> düğmesine bas. Kareler arasında geçiş otomatik hesaplanır. Kemik ve anahtar seçimini değiştirmek için listeden veya çizelgedeki elmastan seç.</p>
+<p><b>MP4</b> seçili aralığı 1080p ve 30 kare/sn hızda sessiz kaydeder. Giriş karesi dâhil, çıkış karesi hariçtir. Çizgiler ve kemikler videoya eklenmez. Zemin ızgarası ve ışık düzeni ekrandaki gibi kalır. Takip kamerası, kılıçlı karaktere göre önceden hesaplanan bir kamera hareketi ve kısa pozlama kullanır.</p>
+<p><b>Kaydet</b> düzenlenebilir .sancak dosyası oluşturur. Çıktılar klasöründe her kayda ayrı ad verilir. FBX dışa aktarımı etkin klibi ve düzenlemeleri 30 kare/sn olarak örnekler. Yeni iskeleti Unreal’da ayrı bir klasöre aktar.</p>
+<p>Boşluk oynatır. F ortalar. B iskeleti gösterir. Tab panelleri gizler. Ok tuşları birer kare ilerler. Ctrl + Z ve Ctrl + Y poz düzenlemelerini geri alır veya yineler.</p>
+<p><b>E</b> ile seçili kemiği halkadan döndür. <b>W</b> ile iki kemikli IK açılır. El ya da ayak seçip renkli okları sürükle. Fareyi bıraktığında eklemlerin dönüşleri aynı kareye kaydolur. İlk pozun öncesine otomatik sıfır anahtarı eklenir.</p>
+<p><b>G</b> ile seçili kemiğin X, Y ve Z dönüş eğrilerini incele. Alt satırdaki elmasları sağa veya sola sürükleyerek zamanı değiştir. Bir anahtarı aynı kemiğe ait başka bir anahtara kadar taşıyabilirsin. Geçiş türü, klipte eklediğin tüm pozlara uygulanır.</p>
+<p>Fizik sekmesindeki darbe ayrı bir manken üzerinde hesaplanır. Denge izi bir tahmindir. Ek araçlar Blender 5.3 gerektirir.</p>
+<p><b>P</b> noktaları gösterir. El ya da ayağı sürükle. Dirsek ve diz eklemi bükülme yönünü değiştirir. Kalça taşınırken gövde desteği ayakları yerinde tutar. <b>O</b> ile komşu pozları aç. Mavi önceki, turuncu sonraki pozu gösterir.</p><p>Denge panelindeki alan ayağın tahmini temasına dayanır. Sıçrama yayını yalnızca havadaki bölümde kullan. Dinamik sekmesi yön değişimlerine gecikme ekler. Zaman eğrisindeki noktalar hareketin ritmini ayarlar. İşlemler anahtarları klibe işler, Ctrl + Z geri alır.</p><p>D3 Polygon · React Motion · Bézier Easing<br>KinemIQ · One Euro Filter · Simplify.js · three-mesh-bvh<br>Rigger · Balance Point · Ragdoll Kitten · OpenDMS · Mesh2Motion<br>Lisanslar ve kurulum bilgileri için Belgeler klasörüne bak.</p></dialog>
+<div id="court7" hidden role="dialog" aria-modal="true" aria-label="Çift el talimi">
+ <div class="c7top"><div class="c7crest">◆</div><b>SANCAK &nbsp; / &nbsp; MOTION 7.1</b><span>Çift el talimi</span>
+ <div class="stretch"></div>
+ <button id="c7sound">Ses açık</button><button id="c7view">Kamera 1</button>
+ <button id="c7slow">0,5×</button><button id="c7back">Stüdyoya dön &nbsp; Esc</button></div>
+ <div id="c7screen">
+ <canvas id="c7canvas"></canvas>
+ <div id="c7signal" hidden></div><div class="c7stats"><span><b id="c7n">0</b>İsabet</span><span><b id="c7b">0</b>Blok / savuşturma</span><span><b id="c7s">0</b>Seri</span></div>
+ <div class="c7info"><div id="c7cue"></div><strong id="c7motion"></strong><div id="c7out"></div>
+ <div id="c7bar"><i id="c7win"></i><div id="c7time"></div></div></div>
+ </div>
+ <div id="c7control">
+ <div class="c7eyebrow">BOZOVA &nbsp; / &nbsp; UZUN KILIÇ</div><h2>Yön seç</h2>
+ <div class="c7dir">
+ <button data-dir="up">↑ &nbsp;Tepe</button><button data-dir="left">← &nbsp;Sol</button><button data-dir="right">Sağ &nbsp;→</button><button data-dir="thrust">↓ &nbsp;Saplama</button></div>
+ <div class="c7eyebrow">VURUŞ</div>
+ <div class="c7row"><button data-tempo="quick">Hızlı</button><button data-tempo="normal">Normal</button><button data-tempo="heavy">Ağır</button></div>
+ <div class="c7eyebrow">HEDEF</div>
+ <div class="c7row"><button data-target="pad">Deri</button><button data-target="steel">Blok</button><button data-target="far">Uzak</button></div>
+ <div class="c7buttons"><button class="primary" id="c7cut">Savur &nbsp; · &nbsp; Boşluk</button>
+ <div class="c7row"><button id="c7guard">Gard &nbsp; G</button><button id="c7parry">Savuştur &nbsp; F</button></div></div>
+ <p>Ok tuşlarıyla yön seç. Sol tuşu basılı tutup bırak veya sağ tuşla gard al. Toparlanırken sıradaki vuruşu seçebilirsin.</p>
+ <div class="stretch"></div><button id="c7trial">Gard sınavı &nbsp; · &nbsp; 4 tur</button><button id="c7demo">Gösteriyi oynat</button>
+ <button id="c7edit">Klibi düzenle</button></div>
+</div>
+<script>
+function fault(t){document.getElementById('waiting').textContent=t;document.getElementById('wait').hidden=false;window.chrome?.webview?.postMessage({id:'0',op:location.search?'done':'log',data:'FAIL '+t,name:''})}
+window.addEventListener('error',e=>{if(e.message)fault(e.message+' '+e.filename+' '+e.lineno)});
+window.addEventListener('unhandledrejection',e=>fault(String(e.reason?.stack||e.reason)));
+import('./main.js').catch(e=>fault(e.stack||e.message))
+</script></body></html>
+

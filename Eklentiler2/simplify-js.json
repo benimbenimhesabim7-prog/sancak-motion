@@ -1,0 +1,12 @@
+{
+  "url": "https://codeload.github.com/mourner/simplify-js/zip/0777f8ac6f81b15239a4dc80b6d83f956b1b7110",
+  "sha256": "f2f657f6a97fc5c43a63e3cf1d8c448a4bb9dc5286b456505c46005cda14494f",
+  "files": {
+    "LICENSE": "a901a67db860508f95e4915c58dff092eec045b8b852d06aa0e12c7f40536d07",
+    "README.md": "815675ba9243b1a6b21ed25611a058a7869fd16116aa246969d85331531b6cfe",
+    "package.json": "690218aef8a8814937a91d537641292f7064afa4606783048dd02893613948fc",
+    "simplify.js": "e4c7a1a8a141d47103eb82c64eb5286b483ed0efae28ecd238f6232b6d0b7b85"
+  },
+  "repo": "mourner/simplify-js",
+  "revision": "0777f8ac6f81b15239a4dc80b6d83f956b1b7110"
+}

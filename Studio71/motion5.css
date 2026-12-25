@@ -1,0 +1,22 @@
+.seg.tabs{gap:1px;margin-inline:6px}.seg.tabs button{font-size:11.5px;padding:5px 2px}
+#create5{gap:8px;overflow-y:auto;padding:11px 14px}
+#create5>*{flex-shrink:0}
+#create5 .banner5,#create5 .divider5{display:flex;justify-content:space-between;align-items:center}
+.banner5 b{font-size:18px;color:#f4f7fa;letter-spacing:-.4px}
+.banner5 span{font:600 10px 'Segoe UI';color:var(--mint);letter-spacing:1px;background:#16373a;border-radius:4px;padding:4px 7px}
+#gpu5,#create5 small{font-size:11.5px;color:#aebfd1;font-variant-numeric:tabular-nums}
+#create5 label{display:grid;gap:4px;color:#b8c7d6;font-size:12px}
+#prompt5{resize:vertical;background:#111820;color:#e3ecf8;line-height:1.43;font-family:'Segoe UI';font-size:13px;border-radius:5px;min-height:67px;padding:7px 9px;border:1px solid #3a4754;user-select:text;width:100%;box-sizing:border-box}
+#prompt5:focus{outline:1px solid var(--mint)}
+.pair5,.trio5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.trio5{grid-template-columns:repeat(3,minmax(0,1fr))}
+#create5 .trio5 input,#create5 .trio5 select,#create5 button,#create5 select{font:12px 'Segoe UI';width:100%;min-width:0;justify-content:center;height:29px;text-overflow:ellipsis}
+#create5 .trio5 input{background:#161b21;border:1px solid #3c4651;color:#e6eef7;border-radius:5px;padding:3px 7px}
+#create5 .divider5{border-top:1px solid var(--line);padding-top:4px}
+#create5 .divider5 button{width:auto;height:22px;color:var(--mint)}
+#info5{display:block;font-size:12px;color:#9ee6db;padding:8px 10px;border-radius:5px;background:#133137;border:1px solid #264c54}
+#info5.warn,#ready5.warn{background:#34281d;color:#ffd18f;border-color:#634b34}
+#create5 button#guide5:not(.primary){width:auto;height:auto;border:none;color:var(--mint);background:none;padding:0 0 1px;border-bottom:1px solid #418478}
+#create5 #make5{font-weight:600;height:33px}
+#create5 button:not(.primary):not(#rescan5){background:#272e37;border:1px solid #37404c}
+#create5 button:not(.primary):hover{color:var(--mint)}
+@media(max-height:950px){#create5{gap:5px;padding:7px 13px}#prompt5{font-size:12px;height:71px}#info5{padding:6px 8px}#create5 .trio5 input,#create5 .trio5 select,#create5 button,#create5 select{height:27px}}
