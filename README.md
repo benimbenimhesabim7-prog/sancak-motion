@@ -1,4 +1,9 @@
-# Sancak Motion 7.1
+# Sancak Motion 7.1.1
+
+## Kimodo • Motion tools
+
+In Sancak Motion open **Üret → Araçları kur ve yönet → Kimodo → Kur** for the bundled CPU/Vulkan engine and separate 9.28 GB model download. Choose **Üret → Kararlı yürüyüş** in the editor. [Installation, licenses and eight tool options](MOTION-TOOLS.md). Built with Meta Llama 3.
+
 
 [**Download for Windows x64**](https://github.com/benimbenimhesabim7-prog/sancak-motion/releases/latest) · [Türkçe kılavuz](README_TR.md) · [Walking demo](docs/walk.mp4) · [Contributing](CONTRIBUTING.md)
 

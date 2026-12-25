@@ -1,4 +1,9 @@
-# Sancak Motion 7.1
+# Sancak Motion 7.1.1
+
+## Kimodo ve hareket araçları
+
+Uygulama içinde **Üret → Araçları kur ve yönet → Kimodo → Kur** yolunu izle. CPU/Vulkan motoru pakete dahil. Yaklaşık 9,28 GB model dosyası onayınla ayrıca indirilir. Düzenleyicide **Üret → Kararlı yürüyüş** seç. [Sekiz araç için kurulum ve lisanslar](MOTION-TOOLS.md). Built with Meta Llama 3.
+
 
 [Windows x64 sürümünü indir](https://github.com/benimbenimhesabim7-prog/sancak-motion/releases/latest) · [Yürüyüş videosu](docs/walk.mp4) · [English](README.md)
 
