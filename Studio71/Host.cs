@@ -40,6 +40,7 @@ sealed partial class StudioWindow : Form {
   Controls.Add(view);
   Shown+=async (a,b)=>{try{await Init();}catch(Exception e){Fail(e.ToString());}};
   FormClosing+=(a,b)=>{
+   if(installer!=null){b.Cancel=true;MessageBox.Show("Araç kurulumu sürüyor. Önce kurulumu durdur.",Text);return;}
    if(test=="" && (running||changed))
     b.Cancel=MessageBox.Show(running?"Dönüştürme sürüyor. Stüdyoyu kapatmak istiyor musun?":"Kaydedilmemiş değişiklikler var. Yine de kapatılsın mı?",Text,MessageBoxButtons.YesNo,MessageBoxIcon.Question)!=DialogResult.Yes;
   };
@@ -100,6 +101,18 @@ sealed partial class StudioWindow : Form {
     using(var fs=File.Create(Path.Combine(output,name+".png")))await view.CoreWebView2.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png,fs);
    }else if(op.StartsWith("video",StringComparison.Ordinal)){
     result=await Video(op,s,name);
+   }else if(op=="setupTool"){
+    if(running)throw new IOException("Başka bir işlem sürüyor.");
+    running=true;
+    try{result=await InstallTool(s);}finally{running=false;}
+   }else if(op=="setupCancel"){
+    if(installer!=null&&!installer.HasExited)installer.Kill();
+   }else if(op=="setupFolder"){
+    var dir=Path.Combine(motion5,"downloads");
+    Directory.CreateDirectory(dir);
+    if(test=="")Process.Start("explorer.exe",Q(dir));
+   }else if(op=="engineReady"){
+    result=EngineReady();
    }else if(op=="kimodo"||op=="system5"){
     if(running)throw new IOException("Üretim zaten sürüyor.");
     running=true;

@@ -1100,23 +1100,61 @@ function example5(){
 }
 $('example5').onchange=example5;
 $('prompt5').oninput=()=>{if($('prompt5').value!==examples[$('example5').value])$('example5').value='custom'};
-if(!test||test==='qa5590')$('example5').value='swing';
+if(!test||test==='qa7101')$('example5').value='walk';
+if(test==='qa5590')$('example5').value='swing';
 example5();
 bind('reset5',example5);
 const pretty5=v=>(v/1024).toLocaleString('tr-TR',{maximumFractionDigits:1})+' GB';
 async function system5(){
  $('make5').disabled=true;
  try{
-  const sys=await send('system5');
-  $('ready5').textContent=sys.ready?'YEREL · HAZIR':'MODEL EKSİK';
+  const sys=await send('system5');sys.ready=sys.ready&&await send('engineReady');
+  $('ready5').textContent=sys.ready?'YEREL · HAZIR':'KURULUM GEREKLİ';
   $('ready5').classList.toggle('warn',!sys.ready);
   const available=sys.vulkan&&sys.vram?pretty5(sys.vram)+' boş VRAM':'CPU';
   $('gpu5').textContent=available+'  /  '+pretty5(sys.ram)+' boş RAM';
   $('make5').disabled=!sys.ready;
   return sys;
- }catch(e){$('ready5').textContent='BEKLİYOR';$('gpu5').textContent=e.message}
+ }catch(e){$('ready5').textContent='KURULUM GEREKLİ';$('gpu5').textContent=e.message}
 }
 bind('rescan5',system5);
+const setupBox=document.createElement('details');
+setupBox.style.cssText='border:1px solid #345058;background:#15252c;border-radius:7px;padding:9px;line-height:1.45';
+setupBox.innerHTML='<summary style="cursor:pointer;font-weight:600;color:#83e1d7">Araçları kur ve yönet</summary><select id="package5" aria-label="Kurulacak araç" style="width:100%;margin:9px 0"></select><div id="terms5" style="font-size:12px;color:#c4d4dd"></div><div class="pair5" style="margin-top:8px"><button id="install5" class="primary">Kur</button><button id="cancelSetup5" disabled>Durdur</button></div><output id="download5" aria-live="polite" style="display:block;float:none;font-size:12px;overflow-wrap:anywhere;margin:6px 0"></output><div class="pair5"><button id="files5">İndirilenler</button><button id="termsGuide5">Lisanslar</button></div>';
+$('gpu5').after(setupBox);
+const packages5=[
+ ['Kimodo · CPU + Vulkan','Motor pakete dahil. Modeller Hugging Face üzerinden indirilir (9,28 GB). NVIDIA ve Meta Llama 3 koşullarını Lisanslar bölümünde incele.','Kimodo doğrulandı. Kararlı yürüyüş seçip Hareket üret düğmesine bas.'],
+ ['MediaPipe · Poz takibi','Google Lite modeli indirilir.','Atölye sekmesinde fotoğraf veya video seç.'],
+ ['JustRigIt','Yerel rigleme sayfası GitHub üzerinden indirilir.','Aşağıdaki JustRigIt düğmesiyle aç.'],
+ ['Stunt Double','Harici fizik uygulaması indirilir. Örneklerin EULA koşullarını incele.','Aşağıdaki Stunt Double düğmesiyle aç.'],
+ ['FreeMoCap','CPU sürümü indirilir. Taşınabilir kurulum için 7-Zip gerekir.','FreeMoCap düğmesini kullan. 7-Zip yoksa İndirilenler klasöründen ayrıca kur.'],
+ ['PoseCap · Blender','Eklenti ve MediaPipe kurulum arşivi indirilir.','İndirilenler klasörünü aç ve kılavuzdaki Blender adımlarını izle.'],
+ ['FreeClipMoCap · Kaynak','Blender eklentisinin kaynak arşivi indirilir. Derleme gerekir.','İndirilenler klasöründe kaynak arşivini aç ve derleme kılavuzunu izle.'],
+ ['Rigger · Blender','Yerel kaynaklardan eklenti ZIP dosyası hazırlanır.','İndirilenler içindeki rigger-sancak.zip dosyasını Blender ile kur.']
+];
+for(const [idx,item] of packages5.entries())$('package5').add(new Option(item[0],String(idx+1)));
+const panel5=()=>{$('terms5').textContent=packages5[$('package5').selectedIndex][1];$('download5').textContent='';$('install5').textContent=$('package5').value==='1'?'Kur · 9,28 GB':$('package5').value==='8'?'Paketle':'İndir'};
+$('package5').onchange=panel5;panel5();
+chrome.webview.addEventListener('message',e=>{if(e.data.op==='setupProgress')$('download5').textContent=e.data.text});
+$('files5').onclick=()=>send('setupFolder').catch(e=>notify(e.message,true));
+$('termsGuide5').onclick=()=>send('tool5','guide').catch(e=>notify(e.message,true));
+$('cancelSetup5').onclick=()=>send('setupCancel').catch(e=>notify(e.message,true));
+async function install5(){
+ const key=$('package5').value;
+ for(const id of ['install5','package5','rescan5','make5'])$(id).disabled=true;
+ $('cancelSetup5').disabled=false;$('download5').textContent='Hazırlanıyor…';
+ try{
+  const last=await send('setupTool',key);
+  $('download5').textContent=packages5[Number(key)-1][2]+' '+last;
+  return true;
+ }catch(e){$('download5').textContent=e.message;return false}
+ finally{
+  $('cancelSetup5').disabled=true;
+  for(const id of ['install5','package5','rescan5'])$(id).disabled=false;
+  await system5();
+ }
+}
+bind('install5',install5);
 for(const [id,name] of Object.entries({guide5:'guide',toolStunt5:'stunt',toolRig5:'localrig',toolFree5:'freemocap'})){
  bind(id,()=>send('tool5',name).catch(e=>notify(e.message,true)));
 }
@@ -1210,7 +1248,7 @@ function applyKimodo5(fixture=null){
 bind('make5',()=>applyKimodo5());
 tab(!test||test?.startsWith('qa7')||test?.startsWith('qa6')?'pro6':suite5?'create5':test.startsWith('qa4')?'atelier':'studio');
 await work('Kılıç talimi hazırlanıyor…',async()=>{
- if(!test||test==='qa7100'){await selectModel('jay');return}
+ if(!test||test==='qa7100'||test==='qa7101'){await selectModel('jay');return}
  await selectModel('kilic');
  const i=model.animations.findIndex(clip=>clip.name==='Çelik adım · V3');
  if(i>=0){
@@ -1366,7 +1404,19 @@ if(test&&!test.startsWith('qa7')&&!test.startsWith('qa6')&&!suite5&&!test.starts
  $('shadows').classList.remove('selected');$('path3').classList.remove('selected');
  $('offset').value='6';await choose('@0');seek(210);setRange(182,238);
 }
-if(test==='qa7100'){
+if(test==='qa7101'){
+ try{
+  tab('create5');setupBox.open=true;
+  if(!(await system5())?.ready)throw Error('Set up Kimodo first');
+  if(!await install5()||$('make5').disabled)throw Error($('download5').textContent);
+  await shot('KimodoSetup');
+  $('example5').value='walk';example5();$('steps5').value='12';$('duration5').value='60';
+  await applyKimodo5();
+  if(clipId!=='generated5')throw Error('No generated motion');
+  await job('project');
+  await send('done','PASS '+test);
+ }catch(e){await send('done','FAIL '+(e.stack||e))}
+}else if(test==='qa7100'){
  try{
   if(!take || take.bones.length<11 || length()<=1)throw Error('Rig');
   await shot('Studio');

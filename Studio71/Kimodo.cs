@@ -7,8 +7,35 @@ using System.Threading.Tasks;
 using System.Collections.Generic;
 sealed partial class StudioWindow {
  static readonly string motion5=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"SancakMotion","V5");
- static readonly string python5=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs","Python","Python312","python.exe");
- Process generator;
+ static string python5 {get{return File.Exists(Local("Runtime/python/python.exe"))?Local("Runtime/python/python.exe"):Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs","Python","Python312","python.exe");}}
+ Process generator,installer;
+ async Task<object> InstallTool(string key){
+  if(key.Length!=1||"12345678".IndexOf(key)<0)throw new IOException("Bilinmeyen araç.");
+  if(!File.Exists(python5))throw new IOException("Windows paketini kullan veya Python 3.12 x64 kur.");
+  var si=new ProcessStartInfo(python5,"-I -B -u "+Q(Local("MotionTools.py"))+" --setup "+key){
+   UseShellExecute=false,CreateNoWindow=true,WorkingDirectory=Root,RedirectStandardOutput=true,
+   RedirectStandardError=true,StandardOutputEncoding=Encoding.UTF8,StandardErrorEncoding=Encoding.UTF8};
+  using(var proc=Process.Start(si)){
+   installer=proc;
+   try{
+    var errors=proc.StandardError.ReadToEndAsync();
+    string line,last="";
+    while((line=await proc.StandardOutput.ReadLineAsync())!=null){
+     last=line;
+     if(!view.IsDisposed)view.CoreWebView2.PostWebMessageAsJson(json.Serialize(new {op="setupProgress",text=line}));
+    }
+    await Task.Run(()=>proc.WaitForExit());
+    string error=await errors;
+    if(proc.ExitCode!=0)throw new IOException(last.StartsWith("ERROR:")?last:"İşlem durduruldu. Kurulum dosyalarını kontrol et.");
+    return last;
+   }finally{installer=null;}
+  }
+ }
+ bool EngineReady(){
+  foreach(var part in new[]{"kmd-encode.exe","kmd-sample-embedding.exe","ggml.dll","ggml-base.dll","ggml-cpu.dll"})
+   if(!File.Exists(Path.Combine(motion5,"bin","cpu",part)))return false;
+  return true;
+ }
  void CancelMotion(){
   if(generator==null)return;
   try{generator.StandardInput.WriteLine("STOP");generator.StandardInput.Flush();}catch(Exception){}
@@ -23,7 +50,7 @@ sealed partial class StudioWindow {
    case "stunt":path=Path.Combine(motion5,"stunt","Stunt Double","bin64","dance.exe");break;
    case "freemocap":path=Path.Combine(motion5,"freemocap","FreeMoCap.exe");break;
    case "localrig":path=Path.Combine(motion5,"src","justrigit-main","dist","justrigit.html");break;
-   case "guide":path=Local("README_TR.md");break;
+   case "guide":path=Local("MOTION-TOOLS.md");break;
    default:throw new IOException("Araç adı geçersiz.");
   }
   if(!File.Exists(path))throw new IOException("Bu araç kurulu değil.");
@@ -59,6 +86,7 @@ sealed partial class StudioWindow {
   if(request.Length>2500)throw new IOException("Komut çok uzun.");
   string script=Local("Tools/V5/generate.py");
   if(!File.Exists(python5)||!File.Exists(script))throw new IOException("Kimodo Python çalıştırıcısı bulunamadı.");
+  Directory.CreateDirectory(motion5);
   var si=new ProcessStartInfo(python5,"-I -B "+Q(script)+" --command "+(status?"status":"host")){
    UseShellExecute=false,CreateNoWindow=true,WorkingDirectory=motion5,RedirectStandardOutput=true,RedirectStandardError=true,
    RedirectStandardInput=true,StandardErrorEncoding=Encoding.UTF8,StandardOutputEncoding=Encoding.UTF8};
